@@ -1,0 +1,16 @@
+[build]
+  publish = "public"
+
+# The page itself: always revalidate so edits go live instantly.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Original logo source (served to visitors via the Image CDN as resized WebP).
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
